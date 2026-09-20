@@ -25,7 +25,7 @@ export const config = {
     // é isto que o expiresInMinutes do cliente representa.
     minFileRetentionMinutes: 5,
     maxFileRetentionMinutes: 10080, // 7 dias
-    maxFileSizeBytes: 100 * 1024 * 1024, // 100 MB
+    maxFileSizeBytes: 1024 * 1024 * 1024, // 1 GB
   },
   cleanup: {
     // Intervalo do processo periódico de limpeza (minutos).

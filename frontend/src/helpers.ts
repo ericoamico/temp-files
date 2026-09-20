@@ -1,5 +1,5 @@
 /** Limites reais aceitos pelo backend (ver /src/config/index.ts do repo). */
-export const MAX_FILE_SIZE_BYTES = 100 * 1024 * 1024; // 100 MB
+export const MAX_FILE_SIZE_BYTES = 1024 * 1024 * 1024; // 1 GB
 export const MAX_RETENTION_MINUTES = 10080; // 7 dias
 
 export function formatBytes(bytes: number): string {
