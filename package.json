@@ -7,8 +7,8 @@
   "main": "dist/server.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",
-    "build": "tsc",
-    "start": "node dist/server.js",
+    "build": "tsc && yarn --cwd frontend install --frozen-lockfile --production=false && yarn --cwd frontend build",
+    "start": "node -e \"require('fs').mkdirSync('data',{recursive:true})\" && node_modules/.bin/drizzle-kit migrate && node dist/server.js",
     "start:prod": "drizzle-kit migrate && node dist/server.js",
     "typecheck": "tsc --noEmit"
   },
@@ -20,12 +20,12 @@
     "dotenv": "^18.0.0",
     "drizzle-kit": "^0.31.10",
     "drizzle-orm": "^0.45.2",
-    "fastify": "^5.6.2"
-  },
-  "devDependencies": {
+    "fastify": "^5.6.2",
     "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^24.10.1",
-    "tsx": "^4.21.0",
     "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "tsx": "^4.21.0"
   }
 }
